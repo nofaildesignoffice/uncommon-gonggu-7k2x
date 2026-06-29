@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNCOMMON TOWEL — 공동구매 파트너십 제안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* =========================================================
+   UNCOMMON TOWEL — Proposal Landing
+   Design system: nfd-  (브랜드 자사몰 시스템 100% 차용)
+   ========================================================= */
+:root{
+  --nfd-bg:#f7f6f3;
+  --nfd-white:#ffffff;
+  --nfd-ink:#1a1a1a;
+  --nfd-ink-soft:#363636;
+  --nfd-muted:#999999;
+  --nfd-line:#e8e8e8;
+  --nfd-point:#0ABAB5;
+  --nfd-point-soft:rgba(10,186,181,0.08);
+  --nfd-dark:#1c1c1a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Pretendard',sans-serif;
+  background:var(--nfd-bg);
+  color:var(--nfd-ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+
+/* ---------- Global Typography (자사몰 클래스 규격) ---------- */
+.nfd-eng-title{
+  font-size:13px;font-weight:600;letter-spacing:0.12em;
+  color:var(--nfd-point);text-transform:uppercase;margin-bottom:18px;
+}
+.nfd-section-title{
+  font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.35;
+  color:var(--nfd-ink);letter-spacing:-0.01em;
+}
+.nfd-card-title{
+  font-size:clamp(18px,2.1vw,21px);font-weight:700;line-height:1.4;color:var(--nfd-ink);
+}
+.nfd-card-body{
+  font-size:clamp(14px,1.5vw,15.5px);font-weight:400;line-height:1.7;color:var(--nfd-ink-soft);
+}
+.nfd-body{
+  font-size:clamp(15px,1.6vw,16.5px);font-weight:400;line-height:1.75;color:var(--nfd-ink-soft);
+}
+.nfd-inner{max-width:1400px;margin:0 auto;padding:0 20px;}
+.nfd-point-text{color:var(--nfd-point);}
+
+/* ---------- Top bar ---------- */
+.nfd-top{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;
+  background:rgba(247,246,243,0.7);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:0.5px solid rgba(0,0,0,0.06);
+}
+.nfd-top__brand{font-size:17px;font-weight:600;letter-spacing:0.04em;color:#000;}
+.nfd-top__brand sup{font-size:9px;}
+.nfd-top__tag{font-size:12px;font-weight:500;letter-spacing:0.1em;color:var(--nfd-muted);text-transform:uppercase;}
+.nfd-top__cta{
+  font-size:13px;font-weight:600;letter-spacing:0.02em;color:#fff;background:#000;
+  padding:9px 20px;border-radius:60px;text-decoration:none;transition:all .3s ease;
+}
+.nfd-top__cta:hover{background:var(--nfd-point);}
+@media(max-width:768px){
+  .nfd-top{padding:14px 18px;}
+  .nfd-top__tag{display:none;}
+  .nfd-top__brand{font-size:14px;}
+  .nfd-top__cta{font-size:12px;padding:8px 16px;}
+}
+
+/* =========================================================
+   HERO / 표지
+   ========================================================= */
+.nfd-hero{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:140px 20px 80px;position:relative;
+  background:linear-gradient(rgba(0,0,0,0.42),rgba(0,0,0,0.52)),url('https://cdn.imweb.me/upload/S202604294c4688c60bb12/b6562904b01b3.png') center/cover no-repeat;
+}
+.nfd-hero__eyebrow{
+  font-size:13px;font-weight:600;letter-spacing:0.18em;color:var(--nfd-point);
+  text-transform:uppercase;margin-bottom:32px;
+  opacity:0;transform:translateY(20px);
+  animation:nfdHeroUp .9s cubic-bezier(.25,.46,.45,.94) .1s forwards;
+}
+.nfd-hero__heading{
+  font-size:clamp(50px,9vw,120px);font-weight:500;line-height:1.1;
+  letter-spacing:-0.02em;color:#fff;
+  opacity:0;transform:translateY(28px);
+  animation:nfdHeroUp 1s cubic-bezier(.25,.46,.45,.94) .25s forwards;
+}
+.nfd-hero__heading em{font-style:normal;color:var(--nfd-point);}
+.nfd-hero__btns{
+  display:flex;align-items:center;gap:16px;margin-top:44px;
+  opacity:0;transform:translateY(20px);
+  animation:nfdHeroUp 1s cubic-bezier(.25,.46,.45,.94) .4s forwards;
+}
+.nfd-hero__btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:500;letter-spacing:0.04em;
+  width:150px;padding:14px 36px;border-radius:60px;text-decoration:none;cursor:pointer;
+  transition:all .3s ease;border:1px solid #000;background:transparent;color:#000;
+}
+.nfd-hero__btn:hover{background:#000;color:#fff;}
+.nfd-hero__btn--active{background:#000;color:#fff;border-color:#000;}
+.nfd-hero__sub{
+  margin-top:36px;font-size:clamp(15px,1.8vw,18px);font-weight:500;color:rgba(255,255,255,0.88);
+  line-height:1.7;
+  opacity:0;transform:translateY(20px);
+  animation:nfdHeroUp 1s cubic-bezier(.25,.46,.45,.94) .45s forwards;
+}
+.nfd-hero__slogan{
+  margin-top:54px;font-size:11.5px;font-weight:500;letter-spacing:0.16em;
+  color:rgba(255,255,255,0.62);text-transform:uppercase;line-height:1.9;max-width:520px;
+  opacity:0;animation:nfdHeroFade 1.2s ease .7s forwards;
+}
+.nfd-hero__scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.65);
+  opacity:0;animation:nfdHeroFade 1.2s ease 1s forwards;
+}
+.nfd-hero__scroll span{width:1px;height:40px;background:linear-gradient(rgba(255,255,255,0.7),transparent);animation:nfdScroll 1.8s ease-in-out infinite;}
+@keyframes nfdHeroUp{to{opacity:1;transform:translateY(0);}}
+@keyframes nfdHeroFade{to{opacity:1;}}
+@keyframes nfdScroll{0%{transform:scaleY(0);transform-origin:top;}45%{transform:scaleY(1);transform-origin:top;}55%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@media(max-width:768px){
+  .nfd-hero{padding:120px 20px 70px;}
+  .nfd-hero__eyebrow{margin-bottom:24px;}
+  .nfd-hero__btns{margin-top:32px;gap:12px;}
+  .nfd-hero__btn{font-size:13px;width:110px;padding:11px 20px;}
+  .nfd-hero__sub{margin-top:28px;}
+  .nfd-hero__slogan{margin-top:40px;font-size:10px;}
+}
+
+/* =========================================================
+   Section shell + reveal animations (자사몰 패턴)
+   ========================================================= */
+.nfd-sec{padding:120px 0;}
+.nfd-sec--tight{padding:90px 0;}
+.nfd-sec--dark{background:var(--nfd-dark);}
+.nfd-sec__head{text-align:center;margin-bottom:60px;}
+.nfd-sec__head .nfd-section-title{margin-bottom:16px;}
+.nfd-blur{opacity:0;filter:blur(20px);transform:translateY(30px);}
+.nfd-fade{opacity:0;transform:translateY(20px);}
+.nfd-blur.nfd-on{animation:nfdBlurIn .8s cubic-bezier(.25,.46,.45,.94) forwards;}
+.nfd-fade.nfd-on{animation:nfdFadeIn .8s cubic-bezier(.25,.46,.45,.94) forwards;}
+@keyframes nfdBlurIn{0%{opacity:0;filter:blur(20px);transform:translateY(30px);}100%{opacity:1;filter:blur(0);transform:translateY(0);}}
+@keyframes nfdFadeIn{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+.d1{animation-delay:.1s!important;}.d2{animation-delay:.2s!important;}.d3{animation-delay:.3s!important;}.d4{animation-delay:.4s!important;}.d5{animation-delay:.5s!important;}
+@media(max-width:768px){
+  .nfd-sec{padding:70px 0;}
+  .nfd-sec--tight{padding:56px 0;}
+  .nfd-sec__head{margin-bottom:40px;}
+  .nfd-inner{padding:0 18px;}
+}
+
+/* =========================================================
+   LETTER / 인사 편지
+   ========================================================= */
+.nfd-letter{background:var(--nfd-bg);}
+.nfd-letter__box{
+  max-width:760px;margin:0 auto;text-align:center;
+}
+.nfd-letter__name{
+  font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--nfd-ink);margin-bottom:40px;
+}
+.nfd-letter__name .ph{color:var(--nfd-point);}
+.nfd-letter__p{
+  font-size:clamp(16px,1.8vw,18.5px);font-weight:400;line-height:2;color:var(--nfd-ink-soft);
+  margin-bottom:28px;
+}
+.nfd-letter__sign{
+  margin-top:44px;font-size:15px;font-weight:600;color:var(--nfd-ink);letter-spacing:0.02em;
+}
+.nfd-letter__ph-note{
+  display:inline-block;margin-top:6px;font-size:11.5px;color:var(--nfd-point);
+  background:var(--nfd-point-soft);padding:4px 12px;border-radius:40px;
+}
+
+/* =========================================================
+   PROMISE / 약속 3
+   ========================================================= */
+.nfd-promise__grid{display:flex;gap:24px;}
+.nfd-promise__card{
+  flex:1;min-width:0;background:var(--nfd-white);border:0.5px solid var(--nfd-line);
+  border-radius:16px;padding:44px 32px;text-align:left;
+  box-shadow:0 6px 30px rgba(0,0,0,0.04);
+}
+.nfd-promise__num{
+  font-size:13px;font-weight:600;letter-spacing:0.1em;color:var(--nfd-point);margin-bottom:18px;
+}
+.nfd-promise__card .nfd-card-title{margin-bottom:14px;}
+@media(max-width:768px){
+  .nfd-promise__grid{flex-direction:column;gap:16px;}
+  .nfd-promise__card{padding:32px 24px;}
+}
+
+/* =========================================================
+   PHILOSOPHY / 브랜드 철학
+   ========================================================= */
+.nfd-philo2{background:var(--nfd-bg);}
+.nfd-philo2__inner{max-width:900px;margin:0 auto;text-align:center;}
+.nfd-philo2__q{
+  font-size:clamp(22px,3.4vw,38px);font-weight:600;line-height:1.5;color:var(--nfd-ink);
+  margin-bottom:40px;
+}
+.nfd-philo2__p{
+  font-size:clamp(15px,1.7vw,17.5px);line-height:1.95;color:var(--nfd-ink-soft);
+  max-width:760px;margin:0 auto 22px;
+}
+.nfd-philo2 .brd{display:inline;}
+.nfd-philo2 .brm{display:none;}
+@media(max-width:768px){
+  .nfd-philo2 .brd{display:none;}
+  .nfd-philo2 .brm{display:inline;}
+}
+
+/* =========================================================
+   COMPARE TABLE (자사몰 nfd-comp 그대로)
+   ========================================================= */
+.nfd-cmp__imgs{display:flex;gap:24px;margin-bottom:30px;}
+.nfd-cmp__imgs .it{flex:1;min-width:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#e4e1da;display:flex;align-items:center;justify-content:center;}
+.nfd-cmp__imgs .it img{width:100%;height:100%;object-fit:cover;}
+.nfd-cmp__ph{opacity:.3;}
+.nfd-cmp__table{
+  background:#fff;border-radius:15px;border:0.5px solid var(--nfd-line);
+  box-shadow:0 6px 30px rgba(0,0,0,0.08);overflow:hidden;
+}
+.nfd-cmp__hdr{display:flex;align-items:center;padding:30px 0;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-cmp__hl,.nfd-cmp__hr{flex:1;text-align:center;font-size:17px;font-weight:700;color:var(--nfd-ink);}
+.nfd-cmp__hr{color:var(--nfd-muted);}
+.nfd-cmp__hc{width:120px;flex-shrink:0;}
+.nfd-cmp__row{display:flex;align-items:center;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-cmp__row:last-child{border-bottom:none;}
+.nfd-cmp__l,.nfd-cmp__r{flex:1;text-align:center;padding:26px 18px;font-size:15px;line-height:1.7;}
+.nfd-cmp__l{color:var(--nfd-ink-soft);}
+.nfd-cmp__l b{font-weight:600;color:var(--nfd-ink);}
+.nfd-cmp__r{color:#aaa;}
+.nfd-cmp__c{width:120px;flex-shrink:0;text-align:center;font-size:15px;font-weight:700;color:var(--nfd-ink);}
+.nfd-cmp__mob{display:none;}
+@media(max-width:768px){
+  .nfd-cmp__imgs{display:none;}
+  .nfd-cmp__table{display:none;}
+  .nfd-cmp__mob{display:block;}
+  .nfd-cmp__mcard{margin-bottom:24px;border-radius:12px;overflow:hidden;border:0.5px solid var(--nfd-line);box-shadow:0 6px 30px rgba(0,0,0,0.08);background:#fff;}
+  .nfd-cmp__mlabel{font-size:15px;font-weight:700;text-align:center;padding:18px 16px 14px;color:var(--nfd-ink);}
+  .nfd-cmp__mrow{display:flex;gap:12px;align-items:center;padding:14px 16px;border-top:0.5px solid var(--nfd-line);}
+  .nfd-cmp__mcat{width:56px;flex-shrink:0;text-align:center;font-size:13px;font-weight:700;color:var(--nfd-ink);}
+  .nfd-cmp__mtxt{flex:1;font-size:14px;line-height:1.6;color:var(--nfd-ink-soft);}
+  .nfd-cmp__mcard--cot .nfd-cmp__mtxt{color:#aaa;}
+  .nfd-cmp__mcard--bam b{font-weight:600;color:var(--nfd-ink);}
+}
+
+/* =========================================================
+   FEATURE 5 (dark)  — 자사몰 nfd-feat
+   ========================================================= */
+.nfd-feat__head .nfd-section-title{color:#fff;margin-bottom:14px;}
+.nfd-feat__head .nfd-body{color:rgba(255,255,255,0.72);}
+.nfd-feat__grid{display:flex;gap:24px;}
+.nfd-feat__card{flex:1;min-width:0;text-align:center;}
+.nfd-feat__ic{
+  width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+}
+.nfd-feat__ic svg{width:28px;height:28px;}
+.nfd-feat__card .ttl{font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;}
+.nfd-feat__card .bd{font-size:14px;line-height:1.65;color:rgba(255,255,255,0.72);}
+.nfd-feat__card .bd b{color:var(--nfd-point);font-weight:600;}
+@media(max-width:768px){
+  .nfd-feat__grid{flex-wrap:wrap;gap:34px 20px;}
+  .nfd-feat__card{flex:0 0 calc(50% - 10px);}
+  .nfd-feat__card:nth-child(5){flex:0 0 100%;}
+  .nfd-feat__ic{width:52px;height:52px;}
+  .nfd-feat__ic svg{width:24px;height:24px;}
+}
+
+/* =========================================================
+   TARGET / 소구 3 (메인+서브 슬롯)
+   ========================================================= */
+.nfd-tgt__grid{display:flex;gap:24px;}
+.nfd-tgt__card{
+  flex:1;min-width:0;background:#fff;border:0.5px solid var(--nfd-line);border-radius:16px;
+  overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.04);display:flex;flex-direction:column;
+}
+.nfd-tgt__img{aspect-ratio:4/3;background:#e4e1da;display:flex;align-items:center;justify-content:center;}
+.nfd-tgt__img .nfd-cmp__ph{opacity:.35;}
+.nfd-tgt__bd{padding:30px 26px 34px;text-align:center;flex:1;display:flex;flex-direction:column;}
+.nfd-tgt__emoji{font-size:30px;margin-bottom:14px;}
+.nfd-tgt__card .nfd-card-title{margin-bottom:12px;}
+.nfd-tgt__tags{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.nfd-tgt__tag{font-size:12px;font-weight:600;color:var(--nfd-point);background:var(--nfd-point-soft);padding:6px 12px;border-radius:40px;}
+@media(max-width:768px){
+  .nfd-tgt__grid{flex-direction:column;gap:18px;}
+}
+
+/* =========================================================
+   CERT / 인증 진열
+   ========================================================= */
+.nfd-cert__grid{display:flex;flex-wrap:wrap;gap:20px;}
+.nfd-cert__card{
+  flex:0 0 calc(33.333% - 14px);background:#fff;border:0.5px solid var(--nfd-line);
+  border-radius:14px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.05);
+}
+.nfd-cert__doc{aspect-ratio:3/4;background:#f0eee9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-cert__doc .nfd-cmp__ph{opacity:.3;}
+.nfd-cert__doc small{font-size:11px;color:var(--nfd-muted);letter-spacing:0.05em;}
+.nfd-cert__meta{padding:20px 22px;}
+.nfd-cert__meta .t{font-size:15px;font-weight:700;color:var(--nfd-ink);margin-bottom:6px;}
+.nfd-cert__meta .v{font-size:13px;color:var(--nfd-point);font-weight:600;margin-bottom:4px;}
+.nfd-cert__meta .s{font-size:12px;color:var(--nfd-muted);}
+.nfd-cert__note{margin-top:30px;text-align:center;font-size:13px;color:var(--nfd-muted);line-height:1.7;}
+@media(max-width:768px){
+  .nfd-cert__card{flex:0 0 calc(50% - 10px);}
+}
+
+/* =========================================================
+   SHIELD / 안전장치 5
+   ========================================================= */
+.nfd-shield__grid{display:flex;flex-direction:column;gap:18px;max-width:1000px;margin:0 auto;}
+.nfd-shield__row{
+  display:flex;align-items:flex-start;gap:28px;background:#fff;border:0.5px solid var(--nfd-line);
+  border-radius:16px;padding:34px 36px;box-shadow:0 6px 30px rgba(0,0,0,0.04);
+}
+.nfd-shield__num{
+  flex-shrink:0;width:48px;height:48px;border-radius:50%;background:var(--nfd-point-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:var(--nfd-point);
+}
+.nfd-shield__tx .nfd-card-title{margin-bottom:8px;}
+@media(max-width:768px){
+  .nfd-shield__row{gap:18px;padding:26px 22px;}
+  .nfd-shield__num{width:40px;height:40px;font-size:16px;}
+}
+
+/* =========================================================
+   PROFIT / 수익
+   ========================================================= */
+.nfd-profit__wrap{display:flex;gap:30px;align-items:stretch;}
+.nfd-profit__col{flex:1;min-width:0;}
+.nfd-profit__box{
+  background:#fff;border:0.5px solid var(--nfd-line);border-radius:16px;overflow:hidden;
+  box-shadow:0 6px 30px rgba(0,0,0,0.06);height:100%;
+}
+.nfd-profit__boxhd{padding:24px 28px;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-profit__boxhd .nfd-card-title{margin:0;}
+.nfd-profit__boxhd small{display:block;margin-top:6px;font-size:13px;color:var(--nfd-muted);}
+.nfd-profit__trow{display:flex;align-items:center;padding:18px 28px;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-profit__trow:last-child{border-bottom:none;}
+.nfd-profit__trow.is-top{background:var(--nfd-point-soft);}
+.nfd-profit__tk{flex:1;font-size:14.5px;color:var(--nfd-ink-soft);}
+.nfd-profit__tv{font-size:15px;font-weight:700;color:var(--nfd-ink);}
+.nfd-profit__tv em{font-style:normal;color:var(--nfd-point);}
+.nfd-profit__note{margin-top:22px;text-align:center;font-size:14px;color:var(--nfd-ink-soft);line-height:1.7;}
+.nfd-profit__note b{color:var(--nfd-ink);font-weight:600;}
+@media(max-width:768px){
+  .nfd-profit__wrap{flex-direction:column;gap:18px;}
+  .nfd-profit__trow{padding:15px 20px;}
+  .nfd-profit__boxhd{padding:20px;}
+}
+
+/* OFFER cards (세트당 단가 / 수수료 / 릴스 지원) */
+.nfd-offer__grid{display:flex;gap:24px;}
+.nfd-offer__card{
+  flex:1;min-width:0;background:#fff;border:0.5px solid var(--nfd-line);border-radius:18px;
+  padding:44px 32px;text-align:center;box-shadow:0 6px 30px rgba(0,0,0,0.04);
+  display:flex;flex-direction:column;align-items:center;
+}
+.nfd-offer__card.is-hl{background:var(--nfd-dark);border-color:var(--nfd-dark);}
+.nfd-offer__label{font-size:14px;font-weight:600;color:var(--nfd-muted);margin-bottom:18px;letter-spacing:0.01em;}
+.nfd-offer__card.is-hl .nfd-offer__label{color:rgba(255,255,255,0.6);}
+.nfd-offer__val{font-size:clamp(32px,4.4vw,44px);font-weight:700;line-height:1.1;color:var(--nfd-point);letter-spacing:-0.01em;}
+.nfd-offer__val small{font-size:0.5em;font-weight:600;margin-left:2px;}
+.nfd-offer__sub{margin-top:16px;font-size:13.5px;line-height:1.6;color:var(--nfd-ink-soft);}
+.nfd-offer__card.is-hl .nfd-offer__sub{color:rgba(255,255,255,0.7);}
+@media(max-width:768px){
+  .nfd-offer__grid{flex-direction:column;gap:16px;}
+  .nfd-offer__card{padding:34px 26px;}
+}
+
+/* =========================================================
+   ROLE / 셀러가 하는 일 vs 안 하는 일
+   ========================================================= */
+.nfd-role__wrap{display:flex;gap:24px;}
+.nfd-role__col{flex:1;min-width:0;background:#fff;border:0.5px solid var(--nfd-line);border-radius:16px;padding:38px 34px;box-shadow:0 6px 30px rgba(0,0,0,0.04);}
+.nfd-role__col--ghost{background:#efece6;box-shadow:none;}
+.nfd-role__h{font-size:16px;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.nfd-role__h .dot{width:8px;height:8px;border-radius:50%;}
+.nfd-role__li{font-size:15px;line-height:1.6;color:var(--nfd-ink-soft);padding:11px 0;border-bottom:0.5px solid var(--nfd-line);}
+.nfd-role__li:last-child{border-bottom:none;}
+.nfd-role__col--ghost .nfd-role__li{color:#a59f96;text-decoration:line-through;text-decoration-thickness:1px;}
+.nfd-role__give{margin-top:26px;background:var(--nfd-dark);border-radius:16px;padding:34px 36px;}
+.nfd-role__give .gh{font-size:16px;font-weight:700;color:#fff;margin-bottom:18px;}
+.nfd-role__give .gl{display:flex;flex-wrap:wrap;gap:10px;}
+.nfd-role__give .gi{font-size:13.5px;font-weight:500;color:#fff;background:rgba(255,255,255,0.1);padding:9px 16px;border-radius:40px;}
+@media(max-width:768px){
+  .nfd-role__wrap{flex-direction:column;gap:16px;}
+  .nfd-role__col,.nfd-role__give{padding:28px 24px;}
+}
+
+/* =========================================================
+   PROCESS (order) — 자사몰 nfd-order
+   ========================================================= */
+.nfd-prc__grid{display:flex;gap:20px;}
+.nfd-prc__card{flex:1;min-width:0;text-align:center;}
+.nfd-prc__step{font-size:13px;font-weight:600;letter-spacing:0.03em;color:#333;margin-bottom:16px;}
+.nfd-prc__ic{width:60px;height:60px;border-radius:50%;background:var(--nfd-point-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.nfd-prc__ic svg{width:26px;height:26px;}
+.nfd-prc__card .ttl{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--nfd-ink);}
+.nfd-prc__card .bd{font-size:14px;line-height:1.6;color:var(--nfd-ink-soft);}
+@media(max-width:768px){
+  .nfd-prc__grid{flex-wrap:wrap;gap:30px 16px;}
+  .nfd-prc__card{flex:0 0 calc(50% - 8px);}
+  .nfd-prc__card:nth-child(5){flex:0 0 100%;}
+}
+
+/* =========================================================
+   TIMELINE / 진행 타임라인 (인플루언서 전달용)
+   ========================================================= */
+.nfd-tl{max-width:980px;margin:0 auto;position:relative;}
+.nfd-tl__phase{position:relative;padding-left:48px;padding-bottom:44px;}
+.nfd-tl__phase:last-child{padding-bottom:0;}
+.nfd-tl__phase::before{content:"";position:absolute;left:15px;top:8px;bottom:0;width:2px;background:var(--nfd-line);}
+.nfd-tl__phase:last-child::before{bottom:auto;height:0;}
+.nfd-tl__dot{position:absolute;left:6px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--nfd-point);box-shadow:0 0 0 5px var(--nfd-point-soft);z-index:1;}
+.nfd-tl__phead{margin-bottom:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;}
+.nfd-tl__pno{font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--nfd-point);text-transform:uppercase;}
+.nfd-tl__ptitle{font-size:clamp(19px,2.4vw,23px);font-weight:700;color:var(--nfd-ink);}
+.nfd-tl__period{font-size:13px;font-weight:600;color:var(--nfd-muted);background:#efece6;padding:4px 12px;border-radius:30px;letter-spacing:0.01em;}
+/* card */
+.nfd-tl__card{background:#fff;border:0.5px solid var(--nfd-line);border-radius:16px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.04);}
+.nfd-tl__goal{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--nfd-point-soft);padding:16px 26px;font-size:14px;line-height:1.55;color:var(--nfd-ink);
+  border-bottom:0.5px solid var(--nfd-line);
+}
+.nfd-tl__goal b{color:var(--nfd-point);font-weight:700;flex-shrink:0;}
+.nfd-tl__cols{display:flex;}
+.nfd-tl__col{flex:1;min-width:0;padding:22px 26px;}
+.nfd-tl__col+.nfd-tl__col{border-left:0.5px solid var(--nfd-line);}
+.nfd-tl__col--brand{background:#faf9f7;}
+.nfd-tl__col-h{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;margin-bottom:14px;}
+.nfd-tl__col-h .em{font-size:15px;}
+.nfd-tl__col--creator .nfd-tl__col-h{color:var(--nfd-point);}
+.nfd-tl__col--brand .nfd-tl__col-h{color:var(--nfd-ink);}
+.nfd-tl__li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--nfd-ink-soft);margin-bottom:9px;}
+.nfd-tl__li:last-child{margin-bottom:0;}
+.nfd-tl__li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--nfd-point);}
+.nfd-tl__col--brand .nfd-tl__li::before{background:#c9c4bb;}
+@media(max-width:768px){
+  .nfd-tl__phase{padding-left:34px;padding-bottom:34px;}
+  .nfd-tl__phase::before{left:11px;}
+  .nfd-tl__dot{left:3px;width:16px;height:16px;}
+  .nfd-tl__goal{padding:14px 18px;font-size:13px;}
+  .nfd-tl__cols{flex-direction:column;}
+  .nfd-tl__col{padding:18px;}
+  .nfd-tl__col+.nfd-tl__col{border-left:none;border-top:0.5px solid var(--nfd-line);}
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.nfd-cta{background:var(--nfd-dark);text-align:center;}
+.nfd-cta .nfd-section-title{color:#fff;margin-bottom:18px;}
+.nfd-cta__sub{font-size:16px;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:44px;}
+.nfd-cta__btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.nfd-cta__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:600;letter-spacing:0.02em;padding:16px 34px;border-radius:60px;
+  text-decoration:none;transition:all .3s ease;cursor:pointer;
+}
+.nfd-cta__btn--p{background:#fff;color:#000;}
+.nfd-cta__btn--p:hover{background:var(--nfd-point);color:#fff;}
+.nfd-cta__btn--o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);}
+.nfd-cta__btn--o:hover{border-color:#fff;background:rgba(255,255,255,0.06);}
+.nfd-cta__contact{font-size:13.5px;color:rgba(255,255,255,0.5);line-height:1.8;}
+.nfd-cta__contact .ph2{color:var(--nfd-point);}
+@media(max-width:768px){
+  .nfd-cta__btns{flex-direction:column;align-items:stretch;}
+  .nfd-cta__btn{width:100%;}
+}
+
+/* ---------- Footer ---------- */
+.nfd-foot{background:var(--nfd-bg);padding:46px 20px;text-align:center;border-top:0.5px solid rgba(0,0,0,0.06);}
+.nfd-foot__brand{font-size:16px;font-weight:600;letter-spacing:0.04em;color:#000;margin-bottom:10px;}
+.nfd-foot__brand sup{font-size:8px;}
+.nfd-foot__txt{font-size:12px;color:var(--nfd-muted);line-height:1.7;}
+
+/* placeholder svg helper */
+.nfd-ph-ic{width:46px;height:46px;}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="nfd-top">
+  <div class="nfd-top__brand">UNCOMMON&nbsp;TOWEL<sup>®</sup></div>
+  <div class="nfd-top__tag">Partnership Proposal</div>
+  <a href="{{공식몰_URL}}" class="nfd-top__cta" target="_blank" rel="noopener">공식몰 바로가기</a>
+</header>
+
+<!-- ===== HERO / 표지 ===== -->
+<section class="nfd-hero">
+  <p class="nfd-hero__eyebrow">공동구매 파트너십 제안</p>
+  <h1 class="nfd-hero__heading">PROPOSAL</h1>
+  <p class="nfd-hero__sub">매일 얼굴에 닿는 페이스타월, 언커먼 타올과<br>당신의 팔로워가 신뢰할 수 있는 공동구매를 제안합니다.</p>
+  <p class="nfd-hero__slogan">Hope your days are full of purity, clarity, and blessings.</p>
+  <div class="nfd-hero__scroll"><span></span>SCROLL</div>
+</section>
+
+<!-- ===== LETTER / 인사 편지 ===== -->
+<section class="nfd-sec nfd-letter">
+  <div class="nfd-inner">
+    <div class="nfd-letter__box">
+      <h2 class="nfd-letter__name nfd-blur"><span class="ph">{{닉네임}}</span> 님께</h2>
+      <p class="nfd-letter__p nfd-fade d1">{{닉네임}} 님이 <span style="color:var(--nfd-point)">{{공감 포인트 — 그 인플루언서만의 서사·태도}}</span>를 담아온 방식을 한동안 지켜봤습니다. 거기서 다른 계정에는 없는 결을 느꼈고, 그 결이 저희가 수건을 만드는 마음과 닮아 있다고 생각했습니다.</p>
+      <p class="nfd-letter__p nfd-fade d2">단순히 제품을 ‘판매’하는 자리가 아니라, {{닉네임}} 님이 오래 쌓아온 신뢰를 해치지 않으면서 함께 만들 수 있는 자리를 제안드리고 싶었습니다. 이 제안서는 그 마음을 증명하기 위해 준비했습니다.</p>
+      <p class="nfd-letter__sign nfd-fade d3">— 언커먼 타올 드림</p>
+      <p class="nfd-letter__ph-note nfd-fade d3">※ 인플루언서별로 이 편지는 각각 맞춤 작성됩니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMISE / 약속 3 ===== -->
+<section class="nfd-sec nfd-promise">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">OUR PROMISE</p>
+      <h2 class="nfd-section-title nfd-blur">좋은 제품을 권하는 일이,<br>부담이 되지 않도록</h2>
+    </div>
+    <div class="nfd-promise__grid">
+      <div class="nfd-promise__card nfd-fade d1">
+        <p class="nfd-promise__num">PROMISE 01</p>
+        <h3 class="nfd-card-title">번거로운 일은<br>저희가 합니다</h3>
+        <p class="nfd-card-body" style="margin-top:14px;">CS·교환·반품·정산까지 언커먼이 직접. 셀러님은 보여주고 소통하는 일에만 집중하시면 됩니다.</p>
+      </div>
+      <div class="nfd-promise__card nfd-fade d2">
+        <p class="nfd-promise__num">PROMISE 02</p>
+        <h3 class="nfd-card-title">품질은<br>숫자로 증명합니다</h3>
+        <p class="nfd-card-body" style="margin-top:14px;">항균·흡수·세탁 견뢰도까지 공인 시험을 마친 제품으로, 자신 있게 권하실 수 있습니다.</p>
+      </div>
+      <div class="nfd-promise__card nfd-fade d3">
+        <p class="nfd-promise__num">PROMISE 03</p>
+        <h3 class="nfd-card-title">가격은<br>흔들리지 않습니다</h3>
+        <p class="nfd-card-body" style="margin-top:14px;">공구 기간 동안 어디서도 이 가격 이하로 풀지 않습니다. “여기 더 싸던데요”가 나올 일이 없습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHILOSOPHY / 철학 ===== -->
+<section class="nfd-sec nfd-philo2" id="story" style="scroll-margin-top:80px;">
+  <div class="nfd-inner">
+    <div class="nfd-philo2__inner">
+      <p class="nfd-eng-title nfd-blur">PHILOSOPHY</p>
+      <h2 class="nfd-philo2__q nfd-blur">매일 내 피부에 닿는 제품인데,<br>정말 아무거나 써도 괜찮을까?</h2>
+      <p class="nfd-philo2__p nfd-fade d1">아침에 세수를 마치고, 저녁에 메이크업을 지우고,<br class="brm"> 운동 후 땀을 닦을 때<br class="brd"> 하루에도 몇 번씩 피부에 직접 닿는 페이스타월. 대부분의 수건이 소재보다<br class="brd"> 가격으로<br class="brm"> 경쟁하는 현실에서, 언커먼은 ‘당연한 무관심’에<br class="brm"> 질문을 던지며 시작했습니다.<br><br class="brm"> 페이스타월 단 하나에 집중해, 소재부터 공정까지 타협하지 않았습니다.<br> 수백번 테스트하며 최적의 중량을 찾았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TARGET / 소구 3 ===== -->
+<section class="nfd-sec nfd-tgt">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">FOR YOUR FOLLOWERS</p>
+      <h2 class="nfd-section-title nfd-blur">매일 얼굴에 닿기에,<br>이런 분들에게 닿습니다</h2>
+    </div>
+    <div class="nfd-tgt__grid">
+      <div class="nfd-tgt__card nfd-fade d1">
+        <div class="nfd-tgt__img"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nfd-tgt__bd">
+          <div class="nfd-tgt__emoji">👶</div>
+          <h3 class="nfd-card-title">아이 얼굴에 닿아도 안심</h3>
+          <p class="nfd-card-body" style="margin-top:10px;">영유아·아토피 피부에도 쓸 수 있는 저자극. 항균으로 위생까지 챙긴 아이 엄마의 페이스타월.</p>
+          <div class="nfd-tgt__tags"><span class="nfd-tgt__tag">항균 99.9%</span><span class="nfd-tgt__tag">알러지프리</span><span class="nfd-tgt__tag">저자극</span></div>
+        </div>
+      </div>
+      <div class="nfd-tgt__card nfd-fade d2">
+        <div class="nfd-tgt__img"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nfd-tgt__bd">
+          <div class="nfd-tgt__emoji">🌿</div>
+          <h3 class="nfd-card-title">닿는 것부터 저자극으로</h3>
+          <p class="nfd-card-body" style="margin-top:10px;">알러지 유발 염료 22종 검출한계 미만. 민감·트러블 피부도 매일 안심하고 쓰는 결.</p>
+          <div class="nfd-tgt__tags"><span class="nfd-tgt__tag">분산염료 22종 ND</span><span class="nfd-tgt__tag">저자극</span><span class="nfd-tgt__tag">무형광</span></div>
+        </div>
+      </div>
+      <div class="nfd-tgt__card nfd-fade d3">
+        <div class="nfd-tgt__img"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nfd-tgt__bd">
+          <div class="nfd-tgt__emoji">💄</div>
+          <h3 class="nfd-card-title">세안 후 첫 터치</h3>
+          <p class="nfd-card-body" style="margin-top:10px;">거칠게 문지르지 않아도 닦이는 부드러움. 피부를 자극하지 않는 메이크업 전 루틴.</p>
+          <div class="nfd-tgt__tags"><span class="nfd-tgt__tag">실크 같은 촉감</span><span class="nfd-tgt__tag">미세 마찰 ↓</span><span class="nfd-tgt__tag">빠른 흡수</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURE 5 (dark) ===== -->
+<section class="nfd-sec nfd-sec--dark nfd-feat">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head nfd-feat__head nfd-blur">
+      <h2 class="nfd-section-title">대나무 섬유로 만든 밤부얀만의 특별함</h2>
+      <p class="nfd-body">일반 면 수건과는 다른 차원의 경험을 선사하는 5가지 특징</p>
+    </div>
+    <div class="nfd-feat__grid">
+      <div class="nfd-feat__card nfd-fade d1">
+        <div class="nfd-feat__ic"><svg viewBox="0 0 28 28" fill="none"><path d="M14 3V5M14 23V25M25 14H23M5 14H3M21.78 21.78L20.36 20.36M7.64 7.64L6.22 6.22M21.78 6.22L20.36 7.64M7.64 20.36L6.22 21.78" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="14" r="5" stroke="#fff" stroke-width="1.8"/></svg></div>
+        <p class="ttl">빠른 건조</p><p class="bd">수분 증발이 빨라<br>축축한 냄새 없이 쾌적</p>
+      </div>
+      <div class="nfd-feat__card nfd-fade d2">
+        <div class="nfd-feat__ic"><svg viewBox="0 0 28 28" fill="none"><path d="M9 20C9 20 7 18.5 7 15.5C7 12.5 10 11 10 8C10 5.5 8.5 4 8.5 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M14 20C14 20 12 18.5 12 15.5C12 12.5 15 11 15 8C15 5.5 13.5 4 13.5 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M19 20C19 20 17 18.5 17 15.5C17 12.5 20 11 20 8C20 5.5 18.5 4 18.5 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M5 22H23M6 25H22" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <p class="ttl">부드러운 촉감</p><p class="bd">일반 면 대비 월등한<br>실크 같은 부드러움</p>
+      </div>
+      <div class="nfd-feat__card nfd-fade d3">
+        <div class="nfd-feat__ic"><svg viewBox="0 0 28 28" fill="none"><path d="M14 25C14 25 4 19 4 12C4 8 7 4 11 4C12.8 4 14 5 14 5C14 5 15.2 4 17 4C21 4 24 8 24 12C24 19 14 25 14 25Z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9V15M11 12H17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <p class="ttl">저자극</p><p class="bd">민감성·아토피 피부에도<br>사용 가능</p>
+      </div>
+      <div class="nfd-feat__card nfd-fade d4">
+        <div class="nfd-feat__ic"><svg viewBox="0 0 28 28" fill="none"><path d="M14 3L14 19" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M10 15L14 19L18 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 22C6 22 6 25 14 25C22 25 22 22 22 22M4 22H24" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <p class="ttl">뛰어난 흡수력</p><p class="bd"><b>FITI 공인 시험</b> 완료<br>흡수속도 검증</p>
+      </div>
+      <div class="nfd-feat__card nfd-fade d5">
+        <div class="nfd-feat__ic"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9" stroke="#fff" stroke-width="1.8"/><path d="M9 14L12.5 17.5L19 11" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="ttl">항균성</p><p class="bd"><b>세균 99.9% 감소</b><br>대나무 천연 항균 특성</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT / 제품 구성 ===== -->
+<style>
+.nfd-prod{background:var(--nfd-bg);}
+.nfd-prod__gallery{display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto;}
+.nfd-prod__main{
+  width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#e4e1da;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.nfd-prod__main img,.nfd-prod__thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;}
+.nfd-prod__main img[src=""],.nfd-prod__main img:not([src]),
+.nfd-prod__thumb img[src=""],.nfd-prod__thumb img:not([src]){display:none;}
+.nfd-prod__ph{opacity:.3;z-index:1;}
+.nfd-prod__thumbs{display:flex;gap:18px;}
+.nfd-prod__thumb{
+  flex:1;min-width:0;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#e4e1da;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.nfd-prod__spec{
+  display:flex;max-width:1100px;margin:48px auto 0;background:#fff;border:0.5px solid var(--nfd-line);
+  border-radius:16px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.04);
+}
+.nfd-prod__spec-item{flex:1;min-width:0;text-align:center;padding:30px 20px;}
+.nfd-prod__spec-item+.nfd-prod__spec-item{border-left:0.5px solid var(--nfd-line);}
+.nfd-prod__spec-label{font-size:12.5px;font-weight:600;color:var(--nfd-muted);letter-spacing:0.04em;margin-bottom:10px;}
+.nfd-prod__spec-val{font-size:clamp(16px,1.9vw,19px);font-weight:700;color:var(--nfd-ink);line-height:1.4;}
+.nfd-prod__spec-val small{display:block;font-size:12.5px;font-weight:500;color:var(--nfd-muted);margin-top:4px;}
+.nfd-prod__note{max-width:1100px;margin:22px auto 0;text-align:center;font-size:13px;color:var(--nfd-muted);}
+@media(max-width:768px){
+  .nfd-prod__main{aspect-ratio:4/3;border-radius:14px;}
+  .nfd-prod__thumbs{gap:10px;}
+  .nfd-prod__thumb{border-radius:10px;}
+  .nfd-prod__spec{flex-wrap:wrap;margin-top:32px;}
+  .nfd-prod__spec-item{flex:0 0 50%;padding:24px 16px;}
+  .nfd-prod__spec-item:nth-child(3),.nfd-prod__spec-item:nth-child(4){border-top:0.5px solid var(--nfd-line);}
+  .nfd-prod__spec-item:nth-child(3){border-left:none;}
+}
+</style>
+<section class="nfd-sec nfd-prod">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">PRODUCT</p>
+      <h2 class="nfd-section-title nfd-blur">제품 구성을 확인하세요</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;">1세트는 페이스타월 8P로 구성됩니다. 아이보리와 컬러를 조합해 드립니다.</p>
+    </div>
+
+    <!-- 갤러리 -->
+    <div class="nfd-prod__gallery">
+      <div class="nfd-prod__main nfd-fade d1">
+        <svg class="nfd-prod__ph" width="60" height="60" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="" alt="제품 대표 컷">
+      </div>
+      <div class="nfd-prod__thumbs">
+        <div class="nfd-prod__thumb nfd-fade d1"><svg class="nfd-prod__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="" alt="제품 컷 1"></div>
+        <div class="nfd-prod__thumb nfd-fade d2"><svg class="nfd-prod__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="" alt="제품 컷 2"></div>
+        <div class="nfd-prod__thumb nfd-fade d3"><svg class="nfd-prod__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="" alt="제품 컷 3"></div>
+        <div class="nfd-prod__thumb nfd-fade d4"><svg class="nfd-prod__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="" alt="제품 컷 4"></div>
+      </div>
+    </div>
+
+    <!-- 스펙 -->
+    <div class="nfd-prod__spec nfd-fade d2">
+      <div class="nfd-prod__spec-item"><p class="nfd-prod__spec-label">구성</p><p class="nfd-prod__spec-val">8P<small>페이스타월 8장 / 세트</small></p></div>
+      <div class="nfd-prod__spec-item"><p class="nfd-prod__spec-label">사이즈</p><p class="nfd-prod__spec-val">40 × 80 cm<small>페이스타월 표준</small></p></div>
+      <div class="nfd-prod__spec-item"><p class="nfd-prod__spec-label">중량</p><p class="nfd-prod__spec-val">210 g<small>장당 · 밀도 높은 직조</small></p></div>
+      <div class="nfd-prod__spec-item"><p class="nfd-prod__spec-label">소재</p><p class="nfd-prod__spec-val">밤부얀 100%<small>OEKO-TEX 1등급</small></p></div>
+    </div>
+    <p class="nfd-prod__note nfd-fade d3">※ 제품 이미지는 실제 촬영 컷으로 교체 예정입니다.</p>
+  </div>
+</section>
+
+<!-- ===== CLIENTS / 고객사 ===== -->
+<style>
+.nfd-client{background:var(--nfd-bg);}
+.nfd-client__chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;}
+.nfd-client__chip{font-size:13px;font-weight:600;color:var(--nfd-point);background:var(--nfd-point-soft);padding:7px 16px;border-radius:40px;}
+.nfd-client__grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+  max-width:1100px;margin:52px auto 0;
+}
+.nfd-client__cell{
+  aspect-ratio:3/2;background:#fff;border:0.5px solid var(--nfd-line);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;padding:18px;position:relative;
+  box-shadow:0 4px 18px rgba(0,0,0,0.03);
+}
+.nfd-client__cell img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.85;}
+.nfd-client__cell img[src=""],.nfd-client__cell img:not([src]){display:none;}
+.nfd-client__ph{opacity:.16;}
+.nfd-client__note{max-width:1100px;margin:24px auto 0;text-align:center;font-size:13px;color:var(--nfd-muted);}
+@media(max-width:768px){
+  .nfd-client__grid{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:36px;}
+  .nfd-client__cell{padding:12px;border-radius:10px;}
+}
+</style>
+<section class="nfd-sec nfd-client">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">CLIENTS</p>
+      <h2 class="nfd-section-title nfd-blur">이미 이런 곳에서 쓰고 있습니다</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;">관공서·학교·기업에 납품하며 품질을 검증받은 제품입니다.</p>
+      <div class="nfd-client__chips nfd-fade d1">
+        <span class="nfd-client__chip">관공서</span>
+        <span class="nfd-client__chip">학교</span>
+        <span class="nfd-client__chip">기업</span>
+      </div>
+    </div>
+
+    <!-- 로고 그리드 (이미지 URL만 넣으면 채워집니다) -->
+    <div class="nfd-client__grid nfd-fade d2">
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+      <div class="nfd-client__cell"><svg class="nfd-client__ph" width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M6 42V18l18-10 18 10v24" stroke="#888" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><rect x="28" y="24" width="6" height="6" stroke="#888" stroke-width="2"/><path d="M4 42h40" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><img src="" alt="고객사 로고"></div>
+    </div>
+    <p class="nfd-client__note nfd-fade d3">※ 고객사 로고는 실제 납품처 로고로 교체 예정입니다.</p>
+  </div>
+</section>
+
+<!-- ===== CERT / 인증 ===== -->
+<section class="nfd-sec nfd-cert" style="background:var(--nfd-bg);">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">CERTIFICATION</p>
+      <h2 class="nfd-section-title nfd-blur">말이 아니라, 서류로 증명합니다</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;">FITI시험연구원 공인 시험 완료 · 상표 / 디자인 등록</p>
+    </div>
+    <div class="nfd-cert__grid">
+      <div class="nfd-cert__card nfd-fade d1"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="2" stroke="#999" stroke-width="2"/><path d="M16 16h16M16 24h16M16 32h10" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg><small>FITI TEST REPORT</small></div><div class="nfd-cert__meta"><div class="t">항균도</div><div class="v">99.9% 감소 (황색포도상구균)</div><div class="s">KS K 0693 · K232-24-08249</div></div></div>
+      <div class="nfd-cert__card nfd-fade d2"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="2" stroke="#999" stroke-width="2"/><path d="M16 16h16M16 24h16M16 32h10" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg><small>FITI TEST REPORT</small></div><div class="nfd-cert__meta"><div class="t">알러지성 염료</div><div class="v">22종 전부 검출한계 미만</div><div class="s">KS K 0736 · 알러지프리</div></div></div>
+      <div class="nfd-cert__card nfd-fade d3"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="2" stroke="#999" stroke-width="2"/><path d="M16 16h16M16 24h16M16 32h10" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg><small>FITI TEST REPORT</small></div><div class="nfd-cert__meta"><div class="t">세탁 견뢰도</div><div class="v">변퇴색·오염 전 항목 4–5급</div><div class="s">KS K ISO 105-C06</div></div></div>
+      <div class="nfd-cert__card nfd-fade d1"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="2" stroke="#999" stroke-width="2"/><path d="M16 16h16M16 24h16M16 32h10" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg><small>FITI TEST REPORT</small></div><div class="nfd-cert__meta"><div class="t">세탁 치수변화율</div><div class="v">길이 −3.0% / 폭 +0.5%</div><div class="s">1회 세탁 후 · 거의 안 줄어듦</div></div></div>
+      <div class="nfd-cert__card nfd-fade d2"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="2" stroke="#999" stroke-width="2"/><path d="M16 16h16M16 24h16M16 32h10" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg><small>FITI TEST REPORT</small></div><div class="nfd-cert__meta"><div class="t">흡수속도 · 건조속도</div><div class="v">바이렉법 · KS K ISO 17617</div><div class="s">흡수·건조 성능 검증 완료</div></div></div>
+      <div class="nfd-cert__card nfd-fade d3"><div class="nfd-cert__doc"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><path d="M24 6l4 4h8v8l4 4-4 4v8h-8l-4 4-4-4h-8v-8l-4-4 4-4V10h8z" stroke="#999" stroke-width="2" stroke-linejoin="round"/><path d="M19 24l3.5 3.5L30 20" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><small>KIPO 등록증</small></div><div class="nfd-cert__meta"><div class="t">상표 · 디자인 등록</div><div class="v">상표 2건 (제24·35류) · 디자인등록</div><div class="s">UNCOMMON TOWEL · 빗금문 직조</div></div></div>
+    </div>
+    <p class="nfd-cert__note nfd-fade d1">실제 시험 성적서 원본은 셀러님께 별첨으로 제공해 드립니다. · OEKO-TEX 1등급 인증서 자리(추가 예정)</p>
+  </div>
+</section>
+
+<!-- ===== COMPARE / 비교표 ===== -->
+<section class="nfd-sec nfd-cmp" style="background:var(--nfd-bg);">
+  <div class="nfd-inner" style="max-width:1000px;">
+    <div class="nfd-sec__head">
+      <h2 class="nfd-section-title nfd-blur">일반 면 소재와 무엇이 다를까요?</h2>
+    </div>
+    <div class="nfd-cmp__imgs nfd-fade d1">
+      <div class="it"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="it"><svg class="nfd-cmp__ph nfd-ph-ic" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="#999" stroke-width="2"/><circle cx="18" cy="21" r="4" stroke="#999" stroke-width="2"/><path d="M6 34L16 26L22 31L32 22L42 30" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="nfd-cmp__table nfd-fade d2">
+      <div class="nfd-cmp__hdr"><div class="nfd-cmp__hl">대나무 섬유 (밤부얀)</div><div class="nfd-cmp__hc"></div><div class="nfd-cmp__hr">일반 면 (Cotton)</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l">실크처럼 부드럽고 매끄러움<br>세탁할수록 <b>더 부드러워짐</b></div><div class="nfd-cmp__c">촉감</div><div class="nfd-cmp__r">처음엔 괜찮지만<br>시간이 지나면 점점 거칠어짐</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l">자기 무게의 <b>3배</b>까지 흡수<br>물기를 빠르게 잡아줌</div><div class="nfd-cmp__c">흡수력</div><div class="nfd-cmp__r">흡수는 되지만<br>닦아내는 데 더 많은 마찰 필요</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l"><b>통기성</b>이 좋아 빠르게 마름</div><div class="nfd-cmp__c">건조 속도</div><div class="nfd-cmp__r">느리게 마르고<br>축축한 상태가 오래 지속</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l">자체 <b>항균 작용</b>으로<br>냄새·세균 번식이 적음</div><div class="nfd-cmp__c">위생</div><div class="nfd-cmp__r">젖은 상태가 길어<br>퀴퀴한 냄새가 나기 쉬움</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l"><b>저자극성</b>(hypoallergenic)<br>민감성·아토피 피부에 적합</div><div class="nfd-cmp__c">피부 자극</div><div class="nfd-cmp__r">가공 과정의 화학물질이<br>자극이 될 수 있음</div></div>
+      <div class="nfd-cmp__row"><div class="nfd-cmp__l">농약 없이 빠르게 자라는<br><b>재생 가능 자원</b></div><div class="nfd-cmp__c">환경</div><div class="nfd-cmp__r">대량의 물과 농약이 필요</div></div>
+    </div>
+    <!-- mobile -->
+    <div class="nfd-cmp__mob">
+      <div class="nfd-cmp__mcard nfd-cmp__mcard--bam nfd-fade d1">
+        <div class="nfd-cmp__mlabel">대나무 섬유 (밤부얀)</div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">촉감</div><div class="nfd-cmp__mtxt">실크처럼 부드럽고, 세탁할수록 <b>더 부드러워짐</b></div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">흡수력</div><div class="nfd-cmp__mtxt">자기 무게 <b>3배</b>까지 흡수, 빠르게 잡아줌</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">건조</div><div class="nfd-cmp__mtxt"><b>통기성</b>이 좋아 빠르게 마름</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">위생</div><div class="nfd-cmp__mtxt">자체 <b>항균</b>으로 냄새·세균 적음</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">자극</div><div class="nfd-cmp__mtxt"><b>저자극</b>, 민감성·아토피 적합</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">환경</div><div class="nfd-cmp__mtxt">농약 없이 자라는 <b>재생 자원</b></div></div>
+      </div>
+      <div class="nfd-cmp__mcard nfd-cmp__mcard--cot nfd-fade d2">
+        <div class="nfd-cmp__mlabel">일반 면 (Cotton)</div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">촉감</div><div class="nfd-cmp__mtxt">시간이 지나면 점점 거칠어짐</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">흡수력</div><div class="nfd-cmp__mtxt">닦아내는 데 더 많은 마찰 필요</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">건조</div><div class="nfd-cmp__mtxt">느리게 마르고 축축함 지속</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">위생</div><div class="nfd-cmp__mtxt">퀴퀴한 냄새가 나기 쉬움</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">자극</div><div class="nfd-cmp__mtxt">가공 화학물질이 자극될 수 있음</div></div>
+        <div class="nfd-cmp__mrow"><div class="nfd-cmp__mcat">환경</div><div class="nfd-cmp__mtxt">대량의 물과 농약이 필요</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHIELD / 안전장치 ===== -->
+<section class="nfd-sec nfd-shield">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">YOUR NAME, PROTECTED</p>
+      <h2 class="nfd-section-title nfd-blur">추천한 사람이 책임을 뒤집어쓰지 않도록</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;">셀러님의 이름을 지키는 다섯 가지 안전장치를 미리 준비했습니다.</p>
+    </div>
+    <div class="nfd-shield__grid">
+      <div class="nfd-shield__row nfd-fade d1"><div class="nfd-shield__num">1</div><div class="nfd-shield__tx"><h3 class="nfd-card-title">CS·교환·반품, 언커먼이 직접 100% 처리</h3><p class="nfd-card-body">배송 문의도, 교환·반품도 전부 언커먼 전담 채널에서. 셀러님은 “문의는 브랜드 채널로”만 안내하시면 됩니다.</p></div></div>
+      <div class="nfd-shield__row nfd-fade d1"><div class="nfd-shield__num">2</div><div class="nfd-shield__tx"><h3 class="nfd-card-title">공구가 단독 보장</h3><p class="nfd-card-body">공구 기간 동안 타 채널·타 셀러에게 이 가격 이하로 풀지 않습니다. 가격이 무너져 신뢰가 깨지는 일을 원천 차단합니다.</p></div></div>
+      <div class="nfd-shield__row nfd-fade d1"><div class="nfd-shield__num">3</div><div class="nfd-shield__tx"><h3 class="nfd-card-title">오버부킹 차단</h3><p class="nfd-card-body">한정 수량을 시스템에서 관리해, 품절 후 초과 주문이 들어가는 사고를 막습니다.</p></div></div>
+      <div class="nfd-shield__row nfd-fade d1"><div class="nfd-shield__num">4</div><div class="nfd-shield__tx"><h3 class="nfd-card-title">세탁 가이드 동봉</h3><p class="nfd-card-body">박스 안에 세탁기에 붙여두는 가이드를 함께 넣습니다. 잘못된 세탁으로 인한 클레임을 미리 줄입니다.</p></div></div>
+      <div class="nfd-shield__row nfd-fade d1"><div class="nfd-shield__num">5</div><div class="nfd-shield__tx"><h3 class="nfd-card-title">초기 불량 무상 교환</h3><p class="nfd-card-body">제조 하자는 소비자 과실을 따지지 않고 언커먼이 무상으로 교환해 드립니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFIT / 수익 ===== -->
+<section class="nfd-sec nfd-profit" id="offer" style="background:var(--nfd-bg);scroll-margin-top:80px;">
+  <div class="nfd-inner" style="max-width:1000px;">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">OFFER</p>
+      <h2 class="nfd-section-title nfd-blur">이렇게 제안드립니다</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;">세트 단위 공동구매 · 크리에이터님께 드리는 조건입니다.</p>
+    </div>
+    <div class="nfd-offer__grid">
+      <div class="nfd-offer__card nfd-fade d1">
+        <p class="nfd-offer__label">세트당 단가</p>
+        <p class="nfd-offer__val">112,000<small>원</small></p>
+        <p class="nfd-offer__sub">4P 구성 1세트 기준</p>
+      </div>
+      <div class="nfd-offer__card is-hl nfd-fade d2">
+        <p class="nfd-offer__label">판매 수수료</p>
+        <p class="nfd-offer__val">25<small>%</small></p>
+        <p class="nfd-offer__sub">세트당 28,000원</p>
+      </div>
+      <div class="nfd-offer__card nfd-fade d3">
+        <p class="nfd-offer__label">릴스 제작비 지원</p>
+        <p class="nfd-offer__val">50<small>만 원</small></p>
+        <p class="nfd-offer__sub">콘텐츠 제작 부담을 덜어드립니다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROLE / 셀러 R&R ===== -->
+<section class="nfd-sec nfd-role">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">YOUR PART</p>
+      <h2 class="nfd-section-title nfd-blur">크리에이터님은 콘텐츠에만 집중하세요</h2>
+    </div>
+    <div class="nfd-role__wrap">
+      <div class="nfd-role__col nfd-fade d1">
+        <div class="nfd-role__h"><span class="dot" style="background:var(--nfd-point)"></span>셀러님이 하시는 것</div>
+        <div class="nfd-role__li">제품 체험</div>
+        <div class="nfd-role__li">콘텐츠 제작 (피드 · 릴스 · 스토리)</div>
+        <div class="nfd-role__li">공구 기간 소통</div>
+      </div>
+      <div class="nfd-role__col nfd-role__col--ghost nfd-fade d2">
+        <div class="nfd-role__h"><span class="dot" style="background:#bbb"></span>안 하셔도 되는 것</div>
+        <div class="nfd-role__li">상세페이지 제작</div>
+        <div class="nfd-role__li">결제 · 주문 취합</div>
+        <div class="nfd-role__li">고객 CS</div>
+        <div class="nfd-role__li">배송 · 교환 · 반품</div>
+        <div class="nfd-role__li">정산 계산</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="nfd-sec nfd-prc" style="background:var(--nfd-bg);">
+  <div class="nfd-inner">
+    <div class="nfd-sec__head">
+      <p class="nfd-eng-title nfd-blur">HOW IT WORKS</p>
+      <h2 class="nfd-section-title nfd-blur">진행은 이렇게 흘러갑니다</h2>
+      <p class="nfd-body nfd-fade d1" style="margin-top:16px;max-width:680px;margin-left:auto;margin-right:auto;">결제창을 여는 당일이 아니라, 2~3주 전부터의 빌드업이 공구의 성패를 가릅니다.<br>크리에이터님은 콘텐츠와 소통에만 집중하시고, 운영·물류·정산은 언커먼이 맡습니다.</p>
+    </div>
+
+    <div class="nfd-tl">
+      <!-- Phase 1 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 1</span>
+          <h3 class="nfd-tl__ptitle">사전 시딩 &amp; 테스트</h3>
+          <span class="nfd-tl__period">D-21 ~ D-14</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>일상 속 자연스러운 제품 인지, 그리고 팔로워의 페인포인트 파악</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">제품 수령 언박싱 스토리 게재</p>
+              <p class="nfd-tl__li">일상 속 자연스러운 사용 컷 노출</p>
+              <p class="nfd-tl__li">팔로워 대상 Q&amp;A로 니즈 파악</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">촬영용 제품 무상 시딩 발송</p>
+              <p class="nfd-tl__li">전 채널 공구가 단독 보장 환경 세팅</p>
+              <p class="nfd-tl__li">핵심 소구점 2~3개 &amp; 주의사항 전달</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 2</span>
+          <h3 class="nfd-tl__ptitle">빌드업 &amp; 신뢰 구축</h3>
+          <span class="nfd-tl__period">D-14 ~ D-7</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>제품 효능 입증, 공구를 여는 명분(팔로워 요청) 형성</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">1~2주 실사용 비포/애프터 피드</p>
+              <p class="nfd-tl__li">질감·핏을 강조하는 릴스 1회 업로드</p>
+              <p class="nfd-tl__li">차별점 간증 스토리 연재</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">결제 페이지·전용 링크 가세팅</p>
+              <p class="nfd-tl__li">실재고 확보 &amp; 포장재 발주</p>
+              <p class="nfd-tl__li">예상 FAQ 정리해 전달</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 3</span>
+          <h3 class="nfd-tl__ptitle">티저 &amp; 기대감 고조</h3>
+          <span class="nfd-tl__period">D-6 ~ D-1</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>구매 대기 수요 극대화, 오픈런을 위한 잠재 고객 DB 확보</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">공구 일정 공지 (카운트다운 스티커)</p>
+              <p class="nfd-tl__li">옵션별 가격·증정 혜택 상세 공개</p>
+              <p class="nfd-tl__li">오픈 알림 신청 유도</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">최종 판매가·사은품·할인율 확정</p>
+              <p class="nfd-tl__li">자동 DM·알림톡 솔루션 연동 테스트</p>
+              <p class="nfd-tl__li">서버 트래픽 부하 대비 점검</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 4</span>
+          <h3 class="nfd-tl__ptitle">공구 오픈 &amp; 모니터링</h3>
+          <span class="nfd-tl__period">D-Day</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>초기 트래픽 집중으로 대세감 형성, 신속한 1차 매출 확보</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">프로필 링크 변경 &amp; 오픈 공지</p>
+              <p class="nfd-tl__li">키워드 댓글 시 자동 DM으로 링크 발송</p>
+              <p class="nfd-tl__li">실시간 구매 인증 리그램</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">오전 10시 결제창 활성화</p>
+              <p class="nfd-tl__li">트래픽·결제 오류 실시간 모니터링</p>
+              <p class="nfd-tl__li">품절 옵션 발생 시 즉각 반영</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 5</span>
+          <h3 class="nfd-tl__ptitle">진행 유지 &amp; 추가 전환</h3>
+          <span class="nfd-tl__period">D+1 ~ D+2</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>관망하던 고객의 의문 해소, 2차 구매 전환 유도</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">배송 시작 알림 스토리</p>
+              <p class="nfd-tl__li">망설이는 고객 심층 Q&amp;A (제형·사용감)</p>
+              <p class="nfd-tl__li">조회수 높은 릴스 재업로드</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">1차 발주분 포장 &amp; 익일 배송 시작</p>
+              <p class="nfd-tl__li">성과 리포트(전환율·인기 옵션) 공유</p>
+              <p class="nfd-tl__li">배송 시작 알림톡 발송</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 6 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 6</span>
+          <h3 class="nfd-tl__ptitle">마감 임박 &amp; 클로징</h3>
+          <span class="nfd-tl__period">D+3</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>혜택 종료의 심리적 압박(FOMO)으로 라스트 마일 매출 극대화</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">D-3시간·D-1시간 카운트다운 리마인드</p>
+              <p class="nfd-tl__li">공구 혜택 영구 종료 강조</p>
+              <p class="nfd-tl__li">마감 감사 인사 &amp; 다음 일정 예고</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">조기 품절 옵션 최종 안내</p>
+              <p class="nfd-tl__li">자정 기준 결제창 자동 마감</p>
+              <p class="nfd-tl__li">최종 발주 데이터 취합</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 7 -->
+      <div class="nfd-tl__phase nfd-fade d1">
+        <span class="nfd-tl__dot"></span>
+        <div class="nfd-tl__phead">
+          <span class="nfd-tl__pno">Phase 7</span>
+          <h3 class="nfd-tl__ptitle">배송 · CS · 정산</h3>
+          <span class="nfd-tl__period">D+4 이후</span>
+        </div>
+        <div class="nfd-tl__card">
+          <div class="nfd-tl__goal"><b>목표</b><span>브랜드 신뢰도 제고, 다음 앵콜 공구를 위한 충성도 확보</span></div>
+          <div class="nfd-tl__cols">
+            <div class="nfd-tl__col nfd-tl__col--creator">
+              <div class="nfd-tl__col-h"><span class="em">🎬</span> 크리에이터님</div>
+              <p class="nfd-tl__li">사용 꿀팁·보관 방법 스토리 안내</p>
+              <p class="nfd-tl__li">수령 후기(UGC) 취합 &amp; 리그램</p>
+              <p class="nfd-tl__li">브랜드 CS 창구만 안내 (직접 응대 X)</p>
+            </div>
+            <div class="nfd-tl__col nfd-tl__col--brand">
+              <div class="nfd-tl__col-h"><span class="em">🤝</span> 언커먼이 맡아요</div>
+              <p class="nfd-tl__li">전체 송장 입력 &amp; 교환·반품 처리</p>
+              <p class="nfd-tl__li">취소·환불 기간 경과 후 순매출 확정</p>
+              <p class="nfd-tl__li">약정 수수료 정산 &amp; 세무 증빙</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="nfd-sec nfd-cta" id="cta">
+  <div class="nfd-inner">
+    <p class="nfd-eng-title nfd-blur" style="color:var(--nfd-point);">LET'S START</p>
+    <h2 class="nfd-section-title nfd-blur">{{닉네임}} 님께서 결정하실 수 있도록<br>제품을 충분히 경험해보신 뒤 결정해주세요</h2>
+    <p class="nfd-cta__contact nfd-fade d3" style="margin-top:36px;">담당자 <span class="ph2">{{이름}}</span> · <span class="ph2">{{연락처}}</span> · <span class="ph2">{{이메일}}</span><br>이번이 어려우시면, 다음 시즌 신상품 공구 때 먼저 안내드릴게요.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="nfd-foot">
+  <div class="nfd-foot__brand">UNCOMMON&nbsp;TOWEL<sup>®</sup></div>
+  <p class="nfd-foot__txt">한 올에서 시작되는 하루의 첫 감각 — 매일 닿는 것에 진심인 브랜드<br>본 제안서는 공동구매 파트너십 검토용으로 제작되었습니다.</p>
+</footer>
+
+<script>
+/* ===== Reveal on scroll (자사몰 IntersectionObserver 패턴) ===== */
+(function(){
+  var els = document.querySelectorAll('.nfd-blur, .nfd-fade');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ els.forEach(function(el){ el.classList.add('nfd-on'); el.style.opacity=1; el.style.filter='none'; el.style.transform='none'; }); return; }
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('nfd-on'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('nfd-on'); io.unobserve(e.target); }
+    });
+  }, { rootMargin:'0px 0px -50px 0px', threshold:0.1 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
